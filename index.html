@@ -387,6 +387,47 @@
     .bio-extra img, .bio-extra img:first-child { flex-basis: 100%; }
     .bio-feature { min-height: 0; }
   }
+  .character-roulette {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s ease;
+    background: radial-gradient(ellipse at center, #403a35e8, #15141aFA 77%);
+  }
+  .character-roulette[data-phase] { opacity: 1; }
+  .character-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: stretch;
+  }
+  .character-track > span {
+    display: grid;
+    place-items: center;
+    flex: 0 0 calc(100% / 3);
+    min-width: 0;
+    opacity: .78;
+    transition: opacity .28s ease;
+  }
+  .yesterday-art .character-track img {
+    width: 94%;
+    height: 85%;
+    min-height: 0;
+    aspect-ratio: auto;
+    object-fit: contain;
+    filter: grayscale(1) brightness(1.48);
+    transition: filter .35s ease, transform .35s ease;
+  }
+  .character-roulette[data-phase="selected"] .character-track > :not(.roulette-winner),
+  .character-roulette[data-phase="fading"] .character-track > span { opacity: 0; }
+  .character-roulette[data-phase="selected"] .roulette-winner { opacity: 1; }
+  .yesterday-art .character-roulette[data-phase="selected"] .roulette-winner img {
+    transform: scale(1.08);
+    filter: grayscale(1) brightness(1.7) sepia(1) saturate(2.4) drop-shadow(0 0 12px #f4a44b);
+  }
+  @media (prefers-reduced-motion: reduce) { .character-roulette { display: none; } }
 </style>
 </head>
 <body>
@@ -445,8 +486,11 @@
       </div>
     </article>
     <article class="project" style="--tone:#f8f3f5;--edge:#947789">
-      <a class="project-art" href="https://graymansion.itch.io/yesterday-probably" aria-label="Yesterday, Probably">
+      <a class="project-art yesterday-art" href="https://graymansion.itch.io/yesterday-probably" aria-label="Yesterday, Probably">
         <img class="art-base" src="media/yesterday-probably.webp" alt="" width="630" height="500" loading="lazy">
+      <span class="character-roulette" aria-hidden="true" data-characters='[&quot;media/yesterday-portrait-01.webp&quot;, &quot;media/yesterday-portrait-02.webp&quot;, &quot;media/yesterday-portrait-03.webp&quot;, &quot;media/yesterday-portrait-04.webp&quot;, &quot;media/yesterday-portrait-05.webp&quot;, &quot;media/yesterday-portrait-06.webp&quot;, &quot;media/yesterday-portrait-07.webp&quot;, &quot;media/yesterday-portrait-08.webp&quot;, &quot;media/yesterday-portrait-09.webp&quot;, &quot;media/yesterday-portrait-10.webp&quot;, &quot;media/yesterday-portrait-11.webp&quot;, &quot;media/yesterday-portrait-12.webp&quot;, &quot;media/yesterday-portrait-13.webp&quot;, &quot;media/yesterday-portrait-14.webp&quot;, &quot;media/yesterday-portrait-15.webp&quot;, &quot;media/yesterday-portrait-16.webp&quot;]'>
+          <span class="character-track"></span>
+        </span>
       </a>
       <div class="project-body">
         <h3>Yesterday, Probably</h3>
@@ -1106,5 +1150,6 @@ window.setInterval(() => {
   }
 }, 130);
 </script>
+<script src="media/yesterday-roulette.js" defer></script>
 </body>
 </html>
